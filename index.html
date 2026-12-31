@@ -28,24 +28,12 @@
 <style>
 :root{--ink:#16151a;--paper:#f7f6f1;--white:#fff;--purple:#C321EA;--green:#B9B28B;--cyan:#39CEFF;--muted:#6c6873;--line:rgba(22,21,26,.14);--page:1160px}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
 .wrapper{width:min(calc(100% - 48px),var(--page));margin-inline:auto}
-.tricolor{height:7px;background:linear-gradient(90deg,var(--purple) 0 33.333%,var(--green) 33.333% 66.666%,var(--cyan) 66.666%)}
-.site-header{position:sticky;top:0;z-index:20;background:rgba(247,246,241,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.head-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:84px}
-.logo{text-decoration:none;display:flex;align-items:center;gap:13px;flex:0 0 auto}
-.logo-icon{width:40px;height:40px;border:2px solid var(--ink);border-radius:10px;background:linear-gradient(to bottom,var(--purple) 0 33.333%,var(--green) 33.333% 66.666%,var(--cyan) 66.666%);display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:16px;box-shadow:3px 3px 0 var(--ink)}
-.logo-title{font-size:14px;font-weight:850;letter-spacing:.02em;line-height:1.15;text-transform:uppercase}
-.logo-small{display:block;font-size:10px;line-height:1.7;color:var(--muted);font-weight:650;letter-spacing:.12em}
-nav{display:flex;gap:28px;align-items:center}
-nav a{text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;transition:color .2s}
-nav a:hover{color:#8a15be}
-.nav-accent{background:var(--ink);color:white;border-radius:7px;padding:11px 16px}
-.nav-accent:hover{background:#4e225f;color:white}
 .section{padding:104px 0}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
 .eyebrow::before{content:"";width:29px;height:4px;background:var(--purple);display:inline-block}
@@ -156,9 +144,10 @@ h3{font-size:23px;letter-spacing:-.04em;line-height:1.25}
 .footer-bottom a{white-space:nowrap;text-decoration:none;color:#fff}
 .footer-links{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 .footer-links a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:1020px){nav{gap:15px}.hero-grid{gap:40px}h1{font-size:clamp(46px,6vw,76px)}.principle-grid{grid-template-columns:repeat(2,1fr)}.flag-grid{gap:35px}.hymn-top{gap:34px}}
-@media(max-width:720px){.wrapper{width:min(calc(100% - 32px),var(--page))}.head-inner{min-height:70px;flex-wrap:wrap;gap:10px;padding:14px 0}.logo-title{font-size:12px}html{scroll-padding-top:145px}nav{width:100%;justify-content:space-between;gap:10px;overflow-x:auto;padding:2px 0 5px}nav a{font-size:12px}.nav-accent{padding:8px 10px}.hero{padding:45px 0 60px}.hero-grid,.flag-grid,.hymn-top,.law-intro{grid-template-columns:1fr}.hero-grid{gap:36px}.hero h1{font-size:clamp(33px,8.7vw,56px)}.lead{font-size:16px}.hero-figure{width:calc(100% - 17px)}.hero-facts{margin-top:39px;gap:14px 28px}.section{padding:70px 0}h2{font-size:clamp(39px,8vw,56px)}.principles{padding-top:0}.principle-grid{gap:10px}.principle-card{min-height:215px;padding:20px 17px}.principle-card h3{font-size:18px}.principle-icon{margin-bottom:22px}.hymn-top{gap:4px;margin-bottom:32px}.hymn-lyrics{padding:23px 19px}.lyrics-cols{grid-template-columns:1fr;gap:27px}.lyrics-head{align-items:start;flex-direction:column;gap:4px}.law-stats{justify-content:flex-start}.law-toolbar{align-items:start;flex-direction:column;gap:9px}.law-chapter summary{padding:20px 17px;font-size:15px}.chapter-right{gap:11px}.law-body{padding:12px 20px 20px}.preamble{padding:22px}.preamble p{font-size:16px}.footer-main,.footer-bottom{flex-direction:column;align-items:start}.footer-main{padding-bottom:35px}}
+@media(max-width:1020px){.hero-grid{gap:40px}h1{font-size:clamp(46px,6vw,76px)}.principle-grid{grid-template-columns:repeat(2,1fr)}.flag-grid{gap:35px}.hymn-top{gap:34px}}
+@media(max-width:720px){.wrapper{width:min(calc(100% - 32px),var(--page))}.hero{padding:45px 0 60px}.hero-grid,.flag-grid,.hymn-top,.law-intro{grid-template-columns:1fr}.hero-grid{gap:36px}.hero h1{font-size:clamp(33px,8.7vw,56px)}.lead{font-size:16px}.hero-figure{width:calc(100% - 17px)}.hero-facts{margin-top:39px;gap:14px 28px}.section{padding:70px 0}h2{font-size:clamp(39px,8vw,56px)}.principles{padding-top:0}.principle-grid{gap:10px}.principle-card{min-height:215px;padding:20px 17px}.principle-card h3{font-size:18px}.principle-icon{margin-bottom:22px}.hymn-top{gap:4px;margin-bottom:32px}.hymn-lyrics{padding:23px 19px}.lyrics-cols{grid-template-columns:1fr;gap:27px}.lyrics-head{align-items:start;flex-direction:column;gap:4px}.law-stats{justify-content:flex-start}.law-toolbar{align-items:start;flex-direction:column;gap:9px}.law-chapter summary{padding:20px 17px;font-size:15px}.chapter-right{gap:11px}.law-body{padding:12px 20px 20px}.preamble{padding:22px}.preamble p{font-size:16px}.footer-main,.footer-bottom{flex-direction:column;align-items:start}.footer-main{padding-bottom:35px}}
 @media(max-width:390px){.principle-grid{grid-template-columns:1fr}.principle-card{min-height:0}.flag-color-list li{align-items:start}.color-name{min-width:86px}.law-stats{gap:9px}.law-stat{padding:14px;min-width:100px}.chapter-number{display:none}}
+@media(max-width:820px){.law-stat{min-width:0;flex:0 1 128px;padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media print{.site-header,.hero-actions,.hymn-actions,.law-tools,.site-footer{display:none!important}.hero-grid,.flag-grid,.hymn-top,.law-intro{display:block}.section{padding:25px 0}.hero-figure{max-width:350px}.law-chapter:not([open]){display:none}.dark-section,.hymn-section{color:#111;background:white}.dark-section .flag-descr{color:#111}}
 
@@ -199,13 +188,27 @@ h3{font-size:23px;letter-spacing:-.04em;line-height:1.25}
 .amendments-download{font-weight:800;font-size:13px;text-underline-offset:4px;color:#7b198d}
 @media(max-width:720px){.motto-band{padding:48px 0}.motto-layout,.amendment-grid{grid-template-columns:1fr;gap:16px}.amendments{padding:21px}.hero-figure{padding:0}.hero-figure img{margin-bottom:0}}
 </style>
+<link rel="stylesheet" href="/assets/header.css">
 </head>
 <body>
 <div class="tricolor" aria-hidden="true"></div>
-<header class="site-header"><div class="wrapper head-inner">
-<a class="logo" href="#top" aria-label="Объединённый Слопостан, наверх"><span class="logo-icon">ОС</span><span class="logo-title">Объединённый<br>Слопостан<span class="logo-small">Цифровое государство</span></span></a>
-<nav aria-label="Основная навигация"><a href="#about">О государстве</a><a href="#flag">Флаг</a><a href="#anthem">Гимн</a><a href="id.html">ID гражданина</a><a href="https://t.me/slopostan" target="_blank" rel="noopener noreferrer" aria-label="Telegram-чат Слопостана (откроется в новой вкладке)">Чат ↗</a><a href="#constitution" class="nav-accent">Конституция ↗</a></nav>
-</div></header>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="logo" href="#top" aria-label="Объединённый Слопостан, наверх">
+      <span class="logo-icon">ОС</span>
+      <span class="logo-title">Объединённый<br>Слопостан<span class="logo-small">Цифровое государство</span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#about">О государстве</a>
+      <a href="#flag">Флаг</a>
+      <a href="#anthem">Гимн</a>
+      <a href="id.html">ID гражданина</a>
+      <a class="nav-tv" href="/tv/">ТВ</a>
+      <a href="https://t.me/slopostan" target="_blank" rel="noopener noreferrer" aria-label="Telegram-чат Слопостана (откроется в новой вкладке)">Чат ↗</a>
+      <a href="#constitution" class="nav-accent">Конституция ↗</a>
+    </nav>
+  </div>
+</header>
 <main id="top">
 <section class="hero" id="about"><div class="wrapper"><div class="hero-grid">
 <div class="hero-copy"><div class="eyebrow">Одна нация. Бесконечность пикселей.</div><h1>Объединённый <span class="accent-underline">Слопостан</span></h1><p class="lead">Виртуальная республика бесконечного скролла, кликбейта и великой цифровой бессмыслицы. Здесь контент возникает быстрее, чем успевает появиться его смысл, а зависшая буферизация считается формой национальной стабильности.</p><div class="hero-actions"><a class="btn btn-primary" href="#constitution">Читать Конституцию <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="id.html">Получить цифровой ID <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#flag">Символы государства <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="https://t.me/slopostan" target="_blank" rel="noopener noreferrer">Чат с гражданами <span aria-hidden="true">↗</span></a></div></div>

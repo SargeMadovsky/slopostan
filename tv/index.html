@@ -36,35 +36,11 @@
       font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    body::before {
-      content: "";
-      display: block;
-      height: 7px;
-      background: linear-gradient(90deg, var(--flag));
-    }
-    a { color: inherit; text-decoration: none; font-weight: 750; font-size: 14px; }
-    a:hover { color: #8319a7; }
+    main a, footer a { color: inherit; text-decoration: none; font-weight: 750; font-size: 14px; }
+    main a:hover, footer a:hover { color: #8319a7; }
     :focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
     .wrap { width: min(1160px, 100% - 48px); margin-inline: auto; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    header { border-bottom: 1px solid rgba(22,21,26,.14); }
-    header .row { min-height: 72px; }
-    .logo { display: flex; align-items: center; gap: 13px; text-transform: uppercase; }
-    .emblem {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(var(--flag));
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      box-shadow: 3px 3px 0 var(--ink);
-      color: var(--ink);
-      font-size: 16px;
-      font-weight: 900;
-    }
-    .name { font-size: 14px; font-weight: 850; letter-spacing: .02em; line-height: 1.15; }
-    .name small { display: block; font-size: 10px; line-height: 1.7; color: #6c6873; font-weight: 650; letter-spacing: .12em; }
     .heading { padding: 24px 0 26px; }
     h1 {
       margin: 0;
@@ -126,7 +102,6 @@
     footer { padding: 22px 0; color: #625e67; font-size: 13px; }
     footer a { color: var(--ink); }
     @media (min-width: 851px) and (max-height: 820px) {
-      header .row { min-height: 64px; }
       .heading { padding: 16px 0 20px; }
       h1 { font-size: 40px; }
       iframe { height: clamp(480px, 100svh - 174px, 650px); }
@@ -138,11 +113,7 @@
     }
     @media (max-width: 640px) {
       .wrap { width: calc(100% - 32px); }
-      header .row { min-height: 66px; }
-      .name { font-size: 12px; }
-      .name small { font-size: 8px; }
-      .emblem { width: 36px; height: 36px; font-size: 14px; }
-      a { font-size: 13px; }
+      main a, footer a { font-size: 13px; }
       .heading { flex-direction: column-reverse; gap: 12px; align-items: flex-start; padding: 23px 0; }
       .signal { font-size: 10px; gap: 8px; }
       .signal::before { width: 23px; height: 14px; }
@@ -155,10 +126,8 @@
       footer { flex-wrap: wrap; font-size: 12px; }
     }
     @media (max-width: 360px) {
-      .name small { display: none; }
-      .logo { gap: 10px; }
       .row { column-gap: 8px; }
-      a { font-size: 12px; }
+      main a, footer a { font-size: 12px; }
     }
     /* The iframe remains in the DOM when the remote is shown or hidden.
        Current desktop Flow TV layout at 1440 × 959: video 1280 × 720 at (80,72).
@@ -230,15 +199,25 @@
     }
     @media (max-width: 360px) { .controls svg { display: none; } }
   </style>
+  <link rel="stylesheet" href="/assets/header.css">
 </head>
 <body>
-  <header>
-    <div class="wrap row">
-      <a class="logo" href="https://slopostan.qd.je/">
-        <span class="emblem" aria-hidden="true">ОС</span>
-        <span class="name">Объединённый<br>Слопостан<small>Цифровое государство</small></span>
+  <div class="tricolor" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="head-inner">
+      <a class="logo" href="/" aria-label="Объединённый Слопостан, на главную">
+        <span class="logo-icon">ОС</span>
+        <span class="logo-title">Объединённый<br>Слопостан<span class="logo-small">Цифровое государство</span></span>
       </a>
-      <a href="https://slopostan.qd.je/">← На главную</a>
+      <nav aria-label="Основная навигация">
+        <a href="/#about">О государстве</a>
+        <a href="/#flag">Флаг</a>
+        <a href="/#anthem">Гимн</a>
+        <a href="/id.html">ID гражданина</a>
+        <a class="nav-tv" href="/tv/" aria-current="page">ТВ</a>
+        <a href="https://t.me/slopostan" target="_blank" rel="noopener noreferrer" aria-label="Telegram-чат Слопостана (откроется в новой вкладке)">Чат ↗</a>
+        <a href="/#constitution" class="nav-accent">Конституция ↗</a>
+      </nav>
     </div>
   </header>
   <main class="wrap">

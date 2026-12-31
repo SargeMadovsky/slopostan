@@ -1,0 +1,80 @@
+/* Общая шапка портала и Слопостан ТВ */
+html { scroll-padding-top: 90px; }
+.tricolor {
+  height: 7px;
+  background: linear-gradient(90deg, var(--purple) 0 33.333%, var(--green) 33.333% 66.666%, var(--cyan) 66.666%);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247,246,241,.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(22,21,26,.14);
+  line-height: 1.6;
+}
+.head-inner {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 84px;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 13px; flex: none; }
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: linear-gradient(var(--purple) 0 33.333%, var(--green) 33.333% 66.666%, var(--cyan) 66.666%);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.logo-title { font-size: 14px; font-weight: 850; letter-spacing: .02em; line-height: 1.15; text-transform: uppercase; }
+.logo-small { display: block; font-size: 10px; line-height: 1.7; color: #6c6873; font-weight: 650; letter-spacing: .12em; }
+.site-header nav { display: flex; gap: 28px; align-items: center; }
+.site-header nav a {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color .2s, background-color .2s;
+}
+.site-header nav a:hover { color: #8a15be; }
+.site-header .nav-tv, .site-header .nav-accent {
+  color: #fff;
+  border-radius: 7px;
+  padding: 11px 16px;
+  text-align: center;
+}
+.site-header .nav-tv { background: #8915ac; }
+.site-header .nav-accent { background: var(--ink); }
+.site-header .nav-tv:hover, .site-header .nav-accent:hover { background: #4e225f; color: #fff; }
+@media (max-width: 1020px) {
+  .site-header nav { gap: 15px; }
+}
+@media (max-width: 940px) {
+  html { scroll-padding-top: 136px; }
+  .head-inner { flex-wrap: wrap; gap: 10px; padding: 14px 0; }
+  .site-header nav { width: 100%; justify-content: space-between; gap: 10px; }
+}
+@media (max-width: 720px) {
+  .head-inner { width: calc(100% - 32px); }
+  .logo-title { font-size: 12px; }
+  .site-header nav a { font-size: 12px; }
+  .site-header .nav-tv, .site-header .nav-accent { padding: 8px 10px; }
+}
+@media (max-width: 580px) {
+  html { scroll-padding-top: 164px; }
+  .site-header nav { display: grid; grid-template-columns: repeat(4, max-content); gap: 6px 4px; }
+  .site-header nav a { padding-block: 5px; }
+  .site-header .nav-accent { grid-column: span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a { transition: none; }
+}
