@@ -15,15 +15,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,
 a{color:inherit}button,input{font:inherit}button,a,input{outline-offset:4px}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--purple)}
 .wrapper{width:min(calc(100% - 48px),1240px);margin:0 auto}
-.tricolor{height:7px;background:linear-gradient(90deg,var(--purple) 0 33.333%,var(--green) 33.333% 66.666%,var(--cyan) 66.666%)}
-.site-header{background:var(--paper);border-bottom:1px solid var(--line)}
-.head-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:86px}
-.logo{display:flex;gap:13px;align-items:center;text-decoration:none}
-.logo-icon{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);background:linear-gradient(var(--purple) 0 33%,var(--green) 33% 66%,var(--cyan) 66%);font-weight:900;font-size:15px}
-.logo-title{font-weight:850;font-size:14px;line-height:1.15;letter-spacing:.01em;text-transform:uppercase}
-.logo-small{display:block;font-size:10px;line-height:1.75;letter-spacing:.12em;color:var(--muted)}
-.backlink{font-weight:750;text-decoration:none;font-size:13px;display:inline-flex;gap:12px;align-items:center}
-.backlink:hover{text-decoration:underline;text-underline-offset:4px}
 .hero{background:#1b1820;color:#fff;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-120px;top:-200px;width:650px;height:650px;opacity:.38;border-radius:100%;background:radial-gradient(circle,rgba(181,44,237,.35),transparent 65%);pointer-events:none}
 .hero-content{padding:67px 0 76px;position:relative;z-index:1}
@@ -75,16 +66,30 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:1440/900}
 .footer a{color:#fff;white-space:nowrap}
 .footer p{max-width:790px;margin:0}
 @media(max-width:960px){.app-grid{grid-template-columns:1fr}.form-panel{max-width:none}.main{padding-top:36px}.preview-panel{padding:20px}}
-@media(max-width:600px){.wrapper{width:calc(100% - 32px)}.head-inner{min-height:75px;gap:8px}.logo-title{font-size:11px}.logo-small{font-size:9px}.logo-icon{width:36px;height:36px;font-size:12px}.backlink{font-size:12px}.hero-content{padding:47px 0 51px}.hero p{font-size:15px}.main{padding:25px 0 55px}.form-panel{padding:21px}.preview-panel{padding:14px}.preview-title{align-items:start;flex-direction:column;gap:9px}.preview-title h2{font-size:20px}.btn{width:100%}.preview-actions{gap:12px}.footer-inner{flex-direction:column}}
+@media(max-width:600px){.wrapper{width:calc(100% - 32px)}.hero-content{padding:47px 0 51px}.hero p{font-size:15px}.main{padding:25px 0 55px}.form-panel{padding:21px}.preview-panel{padding:14px}.preview-title{align-items:start;flex-direction:column;gap:9px}.preview-title h2{font-size:20px}.btn{width:100%}.preview-actions{gap:12px}.footer-inner{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/header.css">
 </head>
 <body>
 <div class="tricolor" aria-hidden="true"></div>
-<header class="site-header"><div class="wrapper head-inner">
-<a class="logo" href="index.html"><span class="logo-icon">ОС</span><span class="logo-title">Объединённый<br>Слопостан<span class="logo-small">Цифровое государство</span></span></a>
-<a class="backlink" href="index.html">← На главную</a>
-</div></header>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="logo" href="/" aria-label="Объединённый Слопостан, на главную">
+      <span class="logo-icon">ОС</span>
+      <span class="logo-title">Объединённый<br>Слопостан<span class="logo-small">Цифровое государство</span></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="/#about">О государстве</a>
+      <a href="/#flag">Флаг</a>
+      <a href="/#anthem">Гимн</a>
+      <a href="/id.html" aria-current="page">ID гражданина</a>
+      <a class="nav-tv" href="/tv/">ТВ</a>
+      <a href="https://t.me/slopostan" target="_blank" rel="noopener noreferrer" aria-label="Telegram-чат Слопостана (откроется в новой вкладке)">Чат ↗</a>
+      <a href="/#constitution" class="nav-accent">Конституция ↗</a>
+    </nav>
+  </div>
+</header>
 <section class="hero"><div class="wrapper hero-content"><div class="eyebrow">Государственная услуга № СЛОП-001</div><h1>Цифровой ID<br><span>гражданина</span></h1><p>У каждого гражданина должно быть удостоверение. Даже если государство существует исключительно в информационном пространстве и иногда забывает собственную столицу.</p></div></section>
 <main class="main"><div class="wrapper app-grid">
 <section class="panel form-panel" aria-labelledby="form-title"><div class="step"><span class="step-number">01</span> Личное дело</div><h2 id="form-title">Сведения о гражданине</h2><p class="panel-intro">Для бюрократической процедуры достаточно двух достоверных сведений. Остальное государство придумает самостоятельно.</p>
