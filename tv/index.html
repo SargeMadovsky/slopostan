@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f6f1">
   <title>Слопостан ТВ — Объединённый Слопостан</title>
   <meta name="description" content="Тестовое вещание Слопостан ТВ на базе Google Flow TV. Программа передач утверждается задним числом.">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://slopostan.qd.je/assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://slopostan.qd.je/tv/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -160,16 +160,66 @@
       .row { column-gap: 8px; }
       a { font-size: 12px; }
     }
+    /* The iframe remains in the DOM when the remote is shown or hidden.
+       Current desktop Flow TV layout at 1440 × 959: video 1280 × 720 at (80,72).
+       If that layout changes, the remote button restores the complete Google UI. */
+    [hidden] { display: none !important; }
+    .surface { background: #000; }
+    .clean .screen { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; overflow: clip; }
+    .clean iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1440px;
+      height: 959px;
+      transform-origin: top left;
+      transform: scale(var(--scale)) translate(-80px, -72px);
+    }
+    .surface:fullscreen { display: grid; place-items: center; }
+    .surface:fullscreen .screen { width: min(100vw, 177.777778vh); }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    .controls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 750;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .controls button:hover { background: #f3e4fa; }
+    .controls svg { flex-shrink: 0; }
+    .caption { flex-wrap: wrap; }
+    .caption .external { font-size: 13px; }
+    .caption p { color: #625e67; font-size: 13px; }
+    @media (max-width: 1000px) {
+      .caption p { width: 100%; order: 3; text-align: center; max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .caption { flex-direction: row; padding: 12px; gap: 12px; }
+      .controls { width: 100%; gap: 7px; }
+      .controls button { flex: 1; padding: 9px 4px; font-size: 12px; gap: 5px; }
+      .caption .external { min-height: 44px; }
+      .caption p { text-wrap: balance; }
+    }
+    @media (max-width: 360px) { .controls svg { display: none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap row">
-      <a class="logo" href="/">
+      <a class="logo" href="https://slopostan.qd.je/">
         <span class="emblem" aria-hidden="true">ОС</span>
         <span class="name">Объединённый<br>Слопостан<small>Цифровое государство</small></span>
       </a>
-      <a href="/">← На главную</a>
+      <a href="https://slopostan.qd.je/">← На главную</a>
     </div>
   </header>
   <main class="wrap">
@@ -178,14 +228,33 @@
       <span class="signal">Тестовое вещание</span>
     </div>
     <div class="receiver">
-      <iframe src="https://labs.google/flow/tv"
-              title="Google Flow TV — видео и переключение каналов"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowfullscreen></iframe>
+      <div class="surface" id="surface">
+        <div class="screen" id="screen">
+          <iframe src="https://labs.google/flow/tv"
+                  title="Google Flow TV — видео и переключение каналов"
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
       <div class="caption row">
+        <div class="controls" hidden>
+          <button type="button" id="remote" aria-controls="screen" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/>
+              <circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>
+            </svg>
+            <span>Показать пульт</span>
+          </button>
+          <button type="button" id="expand" aria-controls="surface" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+            </svg>
+            На весь экран
+          </button>
+        </div>
         <p>Программа передач утверждается задним числом.</p>
         <a class="external" href="https://labs.google/flow/tv" target="_blank" rel="noopener noreferrer">
-          Открыть в Google Flow TV
+          Google Flow TV
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 19 19 5M6 5h13v13"/>
           </svg>
@@ -200,5 +269,55 @@
         <path d="M5 19 19 5M6 5h13v13"/>
       </svg></a>
   </footer>
+  <script>
+    (() => {
+      if (!window.ResizeObserver || !CSS.supports('aspect-ratio', '16 / 9')) return;
+      const surface = document.getElementById('surface');
+      const screen = document.getElementById('screen');
+      const frame = screen.querySelector('iframe');
+      const remote = document.getElementById('remote');
+      const expand = document.getElementById('expand');
+
+      function fit() {
+        const width = screen.getBoundingClientRect().width;
+        if (width) frame.style.setProperty('--scale', String(width / 1280));
+      }
+
+      function showRemote(open) {
+        surface.classList.toggle('clean', !open);
+        frame.tabIndex = open ? 0 : -1;
+        remote.setAttribute('aria-expanded', String(open));
+        remote.querySelector('span').textContent = open ? 'Скрыть пульт' : 'Показать пульт';
+        fit();
+      }
+
+      new ResizeObserver(fit).observe(screen);
+      remote.addEventListener('click', () => showRemote(surface.classList.contains('clean')));
+      showRemote(false);
+      remote.parentElement.hidden = false;
+
+      if (document.fullscreenEnabled && surface.requestFullscreen) {
+        let restore = false;
+        expand.hidden = false;
+        expand.addEventListener('click', async () => {
+          restore = !surface.classList.contains('clean');
+          showRemote(false);
+          try {
+            await surface.requestFullscreen();
+          } catch {
+            showRemote(restore);
+            expand.hidden = true;
+          }
+        });
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement && restore) {
+            restore = false;
+            showRemote(true);
+          }
+          fit();
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
